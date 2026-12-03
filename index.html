@@ -18,7 +18,7 @@
 (function(){
   var P = window.PROMO = {
     inicio: "2026-11-26T00:00:00-03:00",   // início da promoção
-    fim:    "2026-11-30T23:59:59-03:00",   // EXTENSÃO RELÂMPAGO: troque por "2026-12-05T23:59:59-03:00" (e atualize o regulamento em PDF)
+    fim:    "2026-12-05T23:59:59-03:00",   // prorrogada até 05/12/2026 (mantenha o regulamento em PDF atualizado)
     exigirVideo: true,                      // true = rolagem só libera após o vídeo; false = libera direto
     liberarApos: 30,                        // segundos de vídeo assistidos para liberar a página (o vídeo segue tocando)
     descontos: { single: 15, duo: 20, trio: 25, quarteto: 30 },
@@ -430,12 +430,12 @@ html.promo-on .promo-only{display:inline}
 #cookies .btn{padding:10px 20px;font-size:14px}
 @media (max-width:640px){#cookies{right:18px;bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
 /* ========== ANIMAÇÃO DE ENTRADA ========== */
-.js .rev{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.js .rev.vis{opacity:1;transform:none}
-.js .rev.d1{transition-delay:.12s}.js .rev.d2{transition-delay:.24s}.js .rev.d3{transition-delay:.36s}
+.js .rev{opacity:0;translate:0 22px;transition:opacity .7s var(--ease-out,ease),translate .8s var(--ease-out,ease)}
+.js .rev.vis{opacity:1;translate:0 0}
+.js .rev.d1{transition-delay:.07s}.js .rev.d2{transition-delay:.16s}.js .rev.d3{transition-delay:.28s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rev{opacity:1;transform:none}
+  .js .rev{opacity:1;translate:none}
   html{scroll-behavior:auto}
 }
 
@@ -487,6 +487,124 @@ html.promo-on .promo-only{display:inline}
   gtag('js', new Date());
   gtag('config', 'G-GX48H8T2QH');
 </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&display=swap">
+<style id="premium">
+/* ===== CAMADA PREMIUM (só visual e movimento; conteúdo e lógica intactos) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--petroleo-esc:#12303A;--champ:#EAD7C3;--sh1:0 1px 2px rgba(18,48,58,.06),0 12px 26px -14px rgba(18,48,58,.3);--sh2:0 2px 4px rgba(18,48,58,.08),0 30px 60px -26px rgba(18,48,58,.5);--disp:"Fraunces",Georgia,"Times New Roman",serif}
+html{-webkit-tap-highlight-color:transparent}
+body{letter-spacing:.003em}
+p{text-wrap:pretty}
+h1,h2{font-family:var(--disp);font-weight:600;letter-spacing:-.025em;font-optical-sizing:auto}
+h3,h4,.btn,.pt-badge,.res .t,.pc{font-family:Inter,system-ui,sans-serif}
+.pt-tier .pc,.fmt .pc{font-family:var(--disp);font-variant-numeric:tabular-nums;font-weight:600}
+:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+.eyebrow{background:none!important;padding:0;text-transform:none;letter-spacing:.02em;font-size:14px;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.center .eyebrow{justify-content:center}
+.pt-badge{text-transform:lowercase;letter-spacing:.06em;font-size:14px}.pt-badge::first-letter{text-transform:uppercase}
+
+/* cabeçalho em vidro + barra de progresso */
+.topo{background:rgba(250,246,241,.7);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom-color:rgba(18,48,58,.06);transition:box-shadow .3s var(--ease-out),background .3s var(--ease-out)}
+.topo.rolou{background:rgba(250,246,241,.88);box-shadow:0 10px 30px -20px rgba(18,48,58,.45)}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--terracota),#E8836A);pointer-events:none}
+
+/* botões: resposta no toque, brilho só com mouse */
+.btn{position:relative;overflow:hidden;min-height:48px;transition:transform .22s var(--ease-out),box-shadow .3s var(--ease-out),background .2s,color .2s}
+.btn:hover{transform:none}
+.btn:active{transform:scale(.97);transition-duration:.1s}
+.btn-terra::after,.btn-wa::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{transform:translateY(-2px)}
+ .btn-terra:hover::after,.btn-wa:hover::after{transform:translateX(130%);transition:transform .8s var(--ease-out)}
+ .met-card:hover{box-shadow:var(--sh2)}
+}
+@media (hover:none){
+ .met-card:hover,.dor-item:hover,.porta-card:hover,.flutuante:hover{transform:none}
+ .met-card:hover{border-color:transparent}
+ .fmt:not([aria-pressed="true"]):hover{transform:none}
+ .btn-wa:hover{background:var(--wa-esc)}.btn-terra:hover{background:var(--terracota)}
+}
+
+/* movimento leve: só transform/opacity */
+@keyframes morph{50%{transform:rotate(5deg) scale(1.04)}}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes pulsaVid{50%{transform:scale(1.08)}}
+@keyframes respira{from{opacity:.25}to{opacity:1}}
+.flutuante{animation:pulsa 3.2s var(--ease-in-out) infinite;box-shadow:0 14px 30px -8px rgba(18,140,74,.8)}
+.pt-play .tri{box-shadow:0 0 0 10px rgba(181,85,60,.28)}
+
+/* profundidade nas seções */
+.hero,.promo-topo{position:relative}
+.hero::before,.promo-topo::before,.hero::after,.promo-topo::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;animation:respira 9s var(--ease-in-out) infinite alternate}
+.hero::before{background:radial-gradient(60% 60% at 88% 12%,rgba(181,85,60,.2),transparent 70%)}
+.hero::after{background:radial-gradient(55% 55% at 6% 92%,rgba(44,91,103,.2),transparent 70%);animation-delay:-4.5s}
+.promo-topo::before{background:radial-gradient(55% 45% at 15% 6%,rgba(232,131,106,.34),transparent 70%)}
+.promo-topo::after{background:radial-gradient(60% 50% at 90% 90%,rgba(62,128,146,.4),transparent 70%);animation-delay:-4.5s}
+.hero .wrap,.pt-in{position:relative;z-index:1}
+.dor,.aval{background:linear-gradient(160deg,#1E4B58,var(--petroleo-esc))}
+.escolha,.galeria{background:linear-gradient(180deg,#FAF6F1,#F3EADF)}
+.met-card,.prof-card,.aval-card,.caixa,.regras,.fmt,.depo-card{border:1px solid rgba(18,48,58,.07);box-shadow:var(--sh1)}
+.aval-card{border-color:rgba(255,255,255,.16);box-shadow:none}
+.met-card,.prof-card,.aval-card,.pt-tier{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),border-color .3s}
+.res{background:linear-gradient(155deg,#21505D,var(--petroleo-esc));box-shadow:var(--sh2)}
+.pt-in h1{font-size:clamp(38px,8.4vw,74px);line-height:1.02}
+.hero h1{line-height:1.04}
+.pt-video{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.85),0 0 90px -34px rgba(232,131,106,.5)}
+.pt-tier{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.18)}
+.pt-tier .pc{font-size:clamp(30px,5.6vw,46px)}
+.gal-grid figure{box-shadow:var(--sh1)}
+.js .gal-grid figure.rev{clip-path:inset(7% round 26px)}
+.js .gal-grid figure.rev.vis{clip-path:inset(0 round 26px);transition:opacity .7s var(--ease-out),translate .8s var(--ease-out),clip-path .9s var(--ease-out)}
+#cookies{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* título que entra palavra por palavra (atraso cai ao longo da frase) */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.3em;margin-bottom:-.3em}
+.sp .w>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform .75s var(--ease-out),opacity .5s var(--ease-out)}
+.sp.go .w>span{transform:none;opacity:1}
+.hero h1.sp em{text-decoration:none}
+.hero h1 em .w>span{text-decoration:underline solid var(--terracota);text-decoration-thickness:3px;text-underline-offset:9px;text-decoration-skip-ink:none}
+
+/* aviso do vídeo como folha inferior no celular */
+#pt-pop.on .pop-card{animation:popCard .32s var(--ease-out) both}
+@media (max-width:640px){
+ #pt-pop{align-items:flex-end;padding:0}
+ .pop-card{border-radius:28px 28px 0 0;max-width:none;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+ @keyframes popCard{from{transform:translateY(45%)}}
+}
+@media (prefers-reduced-motion:reduce){
+ .sp .w>span{transform:none!important;opacity:1!important}
+ .js .gal-grid figure.rev{clip-path:none}
+ #prog{display:none}
+}
+
+/* ===== Estúdio animado: equipamentos de Pilates ===== */
+.estudio-wrap{position:absolute;pointer-events:none;z-index:0;color:rgba(255,255,255,.3)}
+.estudio{width:100%;height:100%;display:block;overflow:visible}
+.estudio *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.estudio .f{fill:currentColor;fill-opacity:.12;stroke:currentColor}
+.estudio .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--ease-out)}
+.estudio.go .d{stroke-dashoffset:0}
+.estudio .pt{fill:currentColor;stroke:none;opacity:0;transition:opacity 1.2s 1.2s}
+.estudio.go .pt{opacity:.6}
+.estudio .p,.estudio .carro,.estudio .mola,.estudio .anel,.estudio .bola,.estudio .sombra,.estudio .salto{transform-box:fill-box}
+.estudio .mola{transform-origin:100% 50%}.estudio .anel,.estudio .sombra{transform-origin:50% 50%}
+.estudio.vivo .carro{animation:vai 4.2s var(--ease-in-out) infinite alternate}
+.estudio.vivo .mola{animation:estica 4.2s var(--ease-in-out) infinite alternate}
+.estudio.vivo .anel{animation:aperta 3.4s var(--ease-in-out) infinite alternate}
+.estudio.vivo .bola{animation:bote 2.4s infinite}
+.estudio.vivo .sombra{animation:sombra 2.4s infinite}
+@keyframes vai{to{transform:translateX(-60px)}}
+@keyframes estica{to{transform:scaleX(1.2553)}}
+@keyframes aperta{to{transform:scale(.88,1.05)}}
+@keyframes bote{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(-80px);animation-timing-function:cubic-bezier(.32,0,.67,0)}}
+@keyframes sombra{0%,100%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:scale(.65);opacity:.4;animation-timing-function:cubic-bezier(.32,0,.67,0)}}
+.estudio-wrap.fora *{animation-play-state:paused!important}
+.estudio .bola{pointer-events:auto;cursor:pointer}
+.promo-topo .estudio-wrap{inset:0 0 auto 0;height:min(60vw,380px);opacity:.7;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero .estudio-wrap{inset:auto 0 0 auto;width:min(100%,900px);aspect-ratio:840/400;color:rgba(44,91,103,.26)}
+@media (max-width:900px){.hero .estudio-wrap{opacity:.7;width:100%}}
+@media (prefers-reduced-motion:reduce){.estudio .d{stroke-dashoffset:0}.estudio .pt{opacity:.6}}
+</style>
 </head>
 <body>
 
@@ -540,12 +658,31 @@ html.promo-on .promo-only{display:inline}
 <!-- ================= PROMOÇÃO TURMAS DA MANHÃ ================= -->
 <div class="promo-wrap" id="promo">
 <section class="promo-topo" id="promo-topo" aria-label="Promoção Turmas da Manhã">
+<div class="estudio-wrap" aria-hidden="true"><svg class="estudio" viewBox="0 0 840 400" preserveAspectRatio="xMidYMid meet">
+<g class="p" data-k="-12">
+ <path class="d" pathLength="1" style="transition-delay:0s" d="M40 352H800" opacity=".5"/>
+ <g class="anel"><circle class="d" pathLength="1" style="transition-delay:0.8s" cx="748" cy="150" r="46"/><rect class="d" pathLength="1" style="transition-delay:0.95s" x="694" y="142" width="10" height="16" rx="3"/><rect class="d" pathLength="1" style="transition-delay:0.95s" x="792" y="142" width="10" height="16" rx="3"/></g>
+ <circle class="pt" cx="560" cy="110" r="5"/><circle class="pt" cx="330" cy="150" r="4"/><circle class="pt" cx="470" cy="60" r="3"/>
+</g>
+<g class="p" data-k="16">
+ <rect class="d" pathLength="1" style="transition-delay:0.1s" x="170" y="290" width="520" height="22" rx="11"/>
+ <path class="d" pathLength="1" style="transition-delay:0.2s" d="M200 312V350M660 312V350"/>
+ <path class="d" pathLength="1" style="transition-delay:0.5s" d="M670 290V228M656 228H684"/>
+ <rect class="d" pathLength="1" style="transition-delay:0.3s" x="186" y="262" width="10" height="28" rx="3"/><rect class="d" pathLength="1" style="transition-delay:0.35s" x="204" y="262" width="10" height="28" rx="3"/>
+ <g class="mola"><path class="d" pathLength="1" style="transition-delay:0.55s" d="M420 276 L435.7 266 L451.3 286 L467.0 266 L482.7 286 L498.3 266 L514.0 286 L529.7 266 L545.3 286 L561.0 266 L576.7 286 L592.3 266 L608.0 286 L623.7 266 L639.3 286 L655.0 266 L655 276"/></g>
+ <g class="carro"><rect class="f d" pathLength="1" style="transition-delay:.4s" x="250" y="262" width="170" height="28" rx="10"/><rect class="d" pathLength="1" style="transition-delay:0.45s" x="256" y="250" width="34" height="12" rx="6"/></g>
+</g>
+<g class="p" data-k="32">
+ <ellipse class="sombra" cx="90" cy="352" rx="44" ry="7"/>
+ <g class="bola"><g class="salto"><circle class="f d" pathLength="1" style="transition-delay:.9s" cx="90" cy="306" r="44"/><path class="d" pathLength="1" style="transition-delay:1.1s" d="M66 290a28 28 0 0 1 24-18"/></g></g>
+</g></svg></div>
+
   <div class="pt-in">
     <img class="pt-logo" src="https://github.com/user-attachments/assets/7ea13191-363a-4920-9f30-43c8d411f7f6" alt="Amanda Mendes Fisioterapia" referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <span class="pt-badge">PILATES TERAPÊUTICO · TURMAS DA MANHÃ</span>
     <h1>Até <span class="big">30% de desconto</span> no seu plano de Pilates</h1>
     <p class="pt-sub">Planos de 4, 5 ou 6 meses, 2x ou 3x por semana, no <strong>período da manhã (07h às 12h, de segunda a sexta)</strong>. Bônus progressivo: quanto mais gente na mesma turma, maior o desconto para todos.</p>
-    <span class="pt-validade">Válida de <b data-d="ini">26/11</b> a <b data-d="fim">30/11</b></span>
+    <span class="pt-validade">Válida de <b data-d="ini">26/11</b> a <b data-d="fim">05/12</b></span>
 
     <div class="pt-video" id="pt-video-box">
       <video id="pt-video" playsinline preload="metadata" poster="promocao-capa.jpg" disablepictureinpicture controlslist="nodownload noremoteplayback">
@@ -624,7 +761,7 @@ html.promo-on .promo-only{display:inline}
     <div class="regras">
       <h3>Regras da promoção (resumo)</h3>
       <ul>
-        <li><span><b>Vigência:</b> de <b data-d="ini-longa">26 de novembro</b> a <b data-d="fim-longa">30 de novembro</b>. Vale a data de assinatura do contrato de adesão do plano.</span></li>
+        <li><span><b>Vigência:</b> de <b data-d="ini-longa">26 de novembro</b> a <b data-d="fim-longa">5 de dezembro</b>. Vale a data de assinatura do contrato de adesão do plano.</span></li>
         <li><span><b>Quem pode:</b> alunos novos e alunos já matriculados, em planos de <b>4, 5 ou 6 meses</b>, com <b>2x ou 3x por semana</b>, no <b>período da manhã (07h às 12h, de segunda a sexta)</b>.</span></li>
         <li><span><b>Faixas de desconto:</b> Single (1 pessoa) 15% · Duo (2) 20% · Trio (3) 25% · Quarteto Full (4) 30%.</span></li>
         <li><span><b>Turma:</b> todos os participantes devem fechar o plano nos <b>mesmos dias e horários</b>, durante a promoção. O desconto vale para todos da turma.</span></li>
@@ -642,6 +779,25 @@ html.promo-on .promo-only{display:inline}
 
 <!-- ================= HERO / CHAMARIZ ================= -->
 <section class="hero" id="inicio">
+<div class="estudio-wrap" aria-hidden="true"><svg class="estudio" viewBox="0 0 840 400" preserveAspectRatio="xMidYMid meet">
+<g class="p" data-k="-12">
+ <path class="d" pathLength="1" style="transition-delay:0s" d="M40 352H800" opacity=".5"/>
+ <g class="anel"><circle class="d" pathLength="1" style="transition-delay:0.8s" cx="748" cy="150" r="46"/><rect class="d" pathLength="1" style="transition-delay:0.95s" x="694" y="142" width="10" height="16" rx="3"/><rect class="d" pathLength="1" style="transition-delay:0.95s" x="792" y="142" width="10" height="16" rx="3"/></g>
+ <circle class="pt" cx="560" cy="110" r="5"/><circle class="pt" cx="330" cy="150" r="4"/><circle class="pt" cx="470" cy="60" r="3"/>
+</g>
+<g class="p" data-k="16">
+ <rect class="d" pathLength="1" style="transition-delay:0.1s" x="170" y="290" width="520" height="22" rx="11"/>
+ <path class="d" pathLength="1" style="transition-delay:0.2s" d="M200 312V350M660 312V350"/>
+ <path class="d" pathLength="1" style="transition-delay:0.5s" d="M670 290V228M656 228H684"/>
+ <rect class="d" pathLength="1" style="transition-delay:0.3s" x="186" y="262" width="10" height="28" rx="3"/><rect class="d" pathLength="1" style="transition-delay:0.35s" x="204" y="262" width="10" height="28" rx="3"/>
+ <g class="mola"><path class="d" pathLength="1" style="transition-delay:0.55s" d="M420 276 L435.7 266 L451.3 286 L467.0 266 L482.7 286 L498.3 266 L514.0 286 L529.7 266 L545.3 286 L561.0 266 L576.7 286 L592.3 266 L608.0 286 L623.7 266 L639.3 286 L655.0 266 L655 276"/></g>
+ <g class="carro"><rect class="f d" pathLength="1" style="transition-delay:.4s" x="250" y="262" width="170" height="28" rx="10"/><rect class="d" pathLength="1" style="transition-delay:0.45s" x="256" y="250" width="34" height="12" rx="6"/></g>
+</g>
+<g class="p" data-k="32">
+ <ellipse class="sombra" cx="90" cy="352" rx="44" ry="7"/>
+ <g class="bola"><g class="salto"><circle class="f d" pathLength="1" style="transition-delay:.9s" cx="90" cy="306" r="44"/><path class="d" pathLength="1" style="transition-delay:1.1s" d="M66 290a28 28 0 0 1 24-18"/></g></g>
+</g></svg></div>
+
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow rev">Fisioterapia em Cascavel/PR</span>
@@ -1251,6 +1407,121 @@ html.promo-on .promo-only{display:inline}
     if (typeof gtag === "function") gtag("event", "generate_lead", { metodo: "promo_turmas_manha" });
     window.open(zap(txt), "_blank", "noopener");
   });
+})();
+</script>
+<script>
+/* ===== Premium: progresso, título animado, contagem dos percentuais, inclinação (só mouse) ===== */
+(function(){
+  var d=document,html=d.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(i){return d.getElementById(i);}
+  var bar=d.createElement("div");bar.id="prog";d.body.appendChild(bar);
+  var topo=d.querySelector(".topo"),pend=false;
+  function onScroll(){ if(pend)return; pend=true; requestAnimationFrame(function(){ pend=false;
+    var y=window.scrollY,h=html.scrollHeight-innerHeight;
+    bar.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";
+    if(topo)topo.classList.toggle("rolou",y>8); }); }
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  function split(h){
+    if(!h||h.dataset.sp)return; h.dataset.sp=1;
+    h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim());
+    var n=0;
+    (function walk(node){ Array.prototype.slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===3){
+        var f=d.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(/^\s+$/.test(t)){f.appendChild(d.createTextNode(" "));return;}
+          var w=d.createElement("span"),s=d.createElement("span");
+          w.className="w";w.setAttribute("aria-hidden","true");s.textContent=t;
+          s.style.transitionDelay=Math.round(Math.pow(n++,.8)*70)+"ms";
+          w.appendChild(s);f.appendChild(w);
+        });
+        node.replaceChild(f,c);
+      } else if(c.nodeType===1) walk(c);
+    }); })(h);
+    h.classList.add("sp");
+  }
+  function go(h){ if(h) requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add("go");});}); }
+  var ph=d.querySelector(".pt-in h1"),nh=d.querySelector(".hero h1"),porta=$("porta"),visto=false;
+  split(ph);split(nh);
+  if(html.classList.contains("promo-on")) go(ph);
+  function portaAberta(){ return porta&&getComputedStyle(porta).display!=="none"; }
+  function tentaNh(){ if(visto&&!portaAberta()) go(nh); }
+  if(nh&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){visto=true;tentaNh();} },{threshold:.2}).observe(nh);
+  } else go(nh);
+  var ent=$("entrar-site"); if(ent) ent.addEventListener("click",function(){ setTimeout(tentaNh,250); });
+
+  function contar(el){
+    var t=null; Array.prototype.forEach.call(el.childNodes,function(n){ if(!t&&n.nodeType===3&&/\d/.test(n.textContent)) t=n; });
+    if(!t)return;
+    var fim=parseInt(t.textContent,10),suf=t.textContent.replace(/[\d\s]/g,""),t0=performance.now();
+    (function f(now){ var p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,4);
+      t.textContent=Math.round(fim*e)+suf; if(p<1)requestAnimationFrame(f); })(t0);
+  }
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){contar(e.target);io.unobserve(e.target);} }); },{threshold:.6});
+    d.querySelectorAll(".pt-tier .pc,.fmt .pc").forEach(function(el){io.observe(el);});
+  }
+
+  if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+    d.querySelectorAll(".met-card,.prof-card,.aval-card,.pt-tier").forEach(function(el){
+      var raf=0;
+      el.addEventListener("pointermove",function(e){
+        var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        cancelAnimationFrame(raf);
+        raf=requestAnimationFrame(function(){ el.style.transform="perspective(900px) translateY(-6px) rotateX("+(-y*5).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg)"; });
+      });
+      el.addEventListener("pointerleave",function(){ cancelAnimationFrame(raf); el.style.transform=""; });
+    });
+  }
+})();
+</script>
+<script>
+/* ===== Estúdio animado: entrada desenhada, loop, paralaxe do mouse/rolagem e salto da bola ===== */
+(function(){
+  var d=document,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var cenas=[].slice.call(d.querySelectorAll(".estudio-wrap"));
+  cenas.forEach(function(w){
+    var sv=w.querySelector(".estudio");
+    function inicia(){ sv.classList.add("go"); if(!reduce) setTimeout(function(){ sv.classList.add("vivo"); },1800); }
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        w.classList.toggle("fora",!e.isIntersecting);
+        if(e.isIntersecting&&!sv.classList.contains("go")) inicia();
+      }); },{threshold:.1}).observe(w);
+    } else inicia();
+    var salto=w.querySelector(".salto");
+    w.querySelector(".bola").addEventListener("pointerdown",function(){
+      if(reduce||!salto.animate)return;
+      salto.getAnimations().forEach(function(a){a.cancel();});
+      salto.animate([
+        {transform:"translateY(0) scale(1,1)",easing:"cubic-bezier(.33,1,.68,1)"},
+        {transform:"translateY(-170px) scale(.97,1.03)",offset:.5,easing:"cubic-bezier(.32,0,.67,0)"},
+        {transform:"translateY(0) scale(1.06,.94)",offset:.9},
+        {transform:"translateY(0) scale(1,1)"}
+      ],{duration:1000});
+    });
+  });
+  if(reduce)return;
+  if(fine){
+    var px=0,py=0,raf=0;
+    addEventListener("pointermove",function(e){
+      px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;
+      if(raf)return;
+      raf=requestAnimationFrame(function(){ raf=0;
+        cenas.forEach(function(w){ if(w.classList.contains("fora"))return;
+          [].forEach.call(w.querySelectorAll(".p"),function(g){ var k=+g.getAttribute("data-k");
+            g.style.transform="translate("+(px*k).toFixed(1)+"px,"+(py*k*.6).toFixed(1)+"px)"; }); });
+      });
+    },{passive:true});
+  }
+  var hw=d.querySelector(".hero .estudio-wrap"),tk=0;
+  if(hw) addEventListener("scroll",function(){
+    if(tk)return; tk=requestAnimationFrame(function(){ tk=0;
+      if(!hw.classList.contains("fora")) hw.style.transform="translate3d(0,"+(scrollY*.1).toFixed(1)+"px,0)"; });
+  },{passive:true});
 })();
 </script>
 </body>
